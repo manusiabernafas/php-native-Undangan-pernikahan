@@ -137,7 +137,7 @@ $jm = fn ($k) => $a[$k] ? e(date('H:i', strtotime($a[$k]))) : '';
 
   <section class="panel pad">
     <h2>Tampilan</h2>
-    <p class="mut sm">Pilih palet warna undangan</p>
+    <p class="mut sm">Pilih aksen warna untuk kartu mempelai</p>
     <div class="palets">
       <?php foreach (PALET as $k => [$nm, $bg, $pri, $acc]): ?>
         <label class="pal"><input type="radio" name="palet" value="<?= $k ?>" <?= $a['palet'] === $k ? 'checked' : '' ?>><span style="background:<?= $bg ?>"><i style="background:<?= $pri ?>"></i><i style="background:<?= $acc ?>"></i></span><b><?= e($nm) ?></b></label>

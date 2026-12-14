@@ -1,0 +1,19 @@
+:root {
+  --cream: #f6f5f0;
+  --sand: #eae5d9;
+  --white: #fff;
+  --marigold: #ffc82c;
+  --ink: #141414;
+  --muted: #605c54;
+  --display: "Archivo Black", "Plus Jakarta Sans", sans-serif;
+  --sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --radius: 28px;
+  --shadow: 0 12px 30px rgb(20 20 20 / 6%);
+  --contours: url("../img/contours.svg");
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 3px var(--white);
+}

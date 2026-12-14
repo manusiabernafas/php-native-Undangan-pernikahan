@@ -1,4 +1,20 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Undangan tidak ditemukan</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f3ec;color:#3b3a36;font-family:Georgia,serif;text-align:center;padding:24px}h1{font-weight:400;font-size:30px;margin:0 0 8px}p{font-family:system-ui,sans-serif;color:#7a776f}</style></head>
-<body><div><h1>Undangan tidak ditemukan</h1><p>Periksa kembali tautan yang kamu terima.</p></div></body></html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undangan tidak ditemukan</title>
+<meta name="theme-color" content="#FFC82C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/undangan.css?v=2">
+</head>
+<body class="missing">
+  <main class="sec">
+    <img class="doodle" src="assets/img/wedding-doodle.webp" alt="" width="720" height="480">
+    <h1 class="title">Undangan tidak ditemukan</h1>
+    <p>Periksa kembali tautan yang kamu terima.</p>
+  </main>
+</body>
+</html>
