@@ -13,9 +13,14 @@
   var music = $('#music'), btnMusic = $('#btnMusic');
   function setMusic(on) { if (!music) return; if (on) music.play().catch(function () {}); else music.pause(); btnMusic.classList.toggle('on', on); }
   $('#btnOpen').addEventListener('click', function () {
-    $('#cover').classList.add('open'); document.body.classList.remove('is-locked');
+    var cover = $('#cover');
+    cover.classList.add('open');
+    cover.inert = true;
+    document.body.classList.remove('is-locked');
+    $('.layout').inert = false;
+    $('.hero').focus({ preventScroll: true });
     if (music) { btnMusic.hidden = false; setMusic(true); }
-    setTimeout(function () { $('#cover').style.display = 'none'; }, 950);
+    setTimeout(function () { cover.hidden = true; }, 950);
   });
   if (btnMusic) btnMusic.addEventListener('click', function () { setMusic(music.paused); });
 

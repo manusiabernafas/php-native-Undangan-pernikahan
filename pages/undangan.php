@@ -3,9 +3,6 @@
 $monogram = mb_substr($c1, 0, 1) . mb_substr($c2, 0, 1);
 $tglAkad = tgl_panjang($a['akad_waktu']);
 $foto = fn ($f, $n) => $f ? '<img src="assets/uploads/' . e($f) . '" alt="' . e($n) . '">' : '<span>' . e(mb_substr($n, 0, 1)) . '</span>';
-$ranting = '<svg class="sprig" viewBox="0 0 120 40" aria-hidden="true"><path d="M2 20 H118" stroke="currentColor" stroke-width="1"/><g fill="currentColor">'
-    . '<ellipse cx="30" cy="14" rx="7" ry="3" transform="rotate(-30 30 14)"/><ellipse cx="44" cy="26" rx="7" ry="3" transform="rotate(30 44 26)"/><ellipse cx="58" cy="14" rx="7" ry="3" transform="rotate(-30 58 14)"/>'
-    . '<ellipse cx="72" cy="26" rx="7" ry="3" transform="rotate(30 72 26)"/><ellipse cx="86" cy="14" rx="7" ry="3" transform="rotate(-30 86 14)"/><circle cx="104" cy="20" r="3"/></g></svg>';
 $acaraList = [['akad', 'Akad Nikah', $a['akad_waktu'], $a['akad_selesai'], $a['akad_tempat'], $a['akad_alamat']]];
 if ($a['resepsi_waktu']) $acaraList[] = ['resepsi', 'Resepsi', $a['resepsi_waktu'], $a['resepsi_selesai'], $a['resepsi_tempat'], $a['resepsi_alamat']];
 ?>
@@ -18,11 +15,12 @@ if ($a['resepsi_waktu']) $acaraList[] = ['resepsi', 'Resepsi', $a['resepsi_waktu
 <meta name="description" content="<?= e('Undangan pernikahan ' . $c1 . ' & ' . $c2 . ', ' . $tglAkad) ?>">
 <meta property="og:title" content="<?= e('The Wedding of ' . $c1 . ' & ' . $c2) ?>">
 <meta property="og:description" content="<?= e($tglAkad . ' · ' . $a['akad_tempat']) ?>">
-<meta name="theme-color" content="<?= e($pal[2]) ?>">
+<meta name="theme-color" content="#FFC82C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/undangan.css?v=1">
-<style>:root{--bg:<?= e($pal[1]) ?>;--pri:<?= e($pal[2]) ?>;--acc:<?= e($pal[3]) ?>}</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/undangan.css?v=2">
+<style>:root{--event-surface:<?= e($pal[1]) ?>;--event-ink:<?= e($pal[2]) ?>;--event-accent:<?= e($pal[3]) ?>}</style>
 </head>
 <body class="is-locked">
 
@@ -30,10 +28,9 @@ if ($a['resepsi_waktu']) $acaraList[] = ['resepsi', 'Resepsi', $a['resepsi_waktu
 <section class="cover" id="cover">
   <div class="cover-in">
     <p class="eyebrow">Undangan Pernikahan</p>
-    <div class="mono"><?= e($monogram) ?></div>
     <h1 class="names"><?= e($c1) ?> <em>&amp;</em> <?= e($c2) ?></h1>
     <p class="date"><?= e($tglAkad) ?></p>
-    <?= $ranting ?>
+    <img class="doodle" src="assets/img/wedding-doodle.webp" alt="" width="720" height="480">
     <div class="to">
       <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
       <b><?= e($namaTamu !== '' ? $namaTamu : 'Tamu Undangan') ?></b>
@@ -43,19 +40,19 @@ if ($a['resepsi_waktu']) $acaraList[] = ['resepsi', 'Resepsi', $a['resepsi_waktu
   </div>
 </section>
 
-<div class="layout">
+<div class="layout" inert>
   <!-- Panel kiri (desktop) -->
   <aside class="side">
     <div class="side-in">
       <p class="eyebrow">The Wedding of</p>
       <h2 class="names"><?= e($c1) ?><br><em>&amp;</em><br><?= e($c2) ?></h2>
-      <?= $ranting ?>
+      <img class="doodle" src="assets/img/wedding-doodle.webp" alt="" width="720" height="480">
       <p class="date"><?= e($tglAkad) ?></p>
     </div>
   </aside>
 
   <main class="main">
-    <section class="sec hero reveal">
+    <section class="sec hero reveal" tabindex="-1">
       <p class="eyebrow">Kami yang berbahagia</p>
       <h2 class="names big"><?= e($c1) ?> <em>&amp;</em> <?= e($c2) ?></h2>
       <p class="date"><?= e($tglAkad) ?></p>
@@ -165,7 +162,7 @@ if ($a['resepsi_waktu']) $acaraList[] = ['resepsi', 'Resepsi', $a['resepsi_waktu
       <p class="lead">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
       <p class="eyebrow">Kami yang berbahagia</p>
       <h2 class="names big"><?= e($c1) ?> <em>&amp;</em> <?= e($c2) ?></h2>
-      <?= $ranting ?>
+      <span class="mono" aria-hidden="true"><?= e($monogram) ?></span>
     </section>
   </main>
 </div>
@@ -180,6 +177,6 @@ if ($a['resepsi_waktu']) $acaraList[] = ['resepsi', 'Resepsi', $a['resepsi_waktu
 <script>
   window.UND = { slug: <?= json_encode($a['slug']) ?>, kode: <?= json_encode($tamu['kode'] ?? '') ?>, csrf: <?= json_encode($_SESSION['pub_csrf']) ?> };
 </script>
-<script src="assets/js/undangan.js?v=1"></script>
+<script src="assets/js/undangan.js?v=2"></script>
 </body>
 </html>

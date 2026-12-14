@@ -2,7 +2,7 @@
 
 Aplikasi undangan pernikahan digital berbasis PHP Native dan MySQL. Setiap tamu mendapat link pribadi yang menampilkan namanya di halaman sampul, lalu bisa melihat detail acara, membuka lokasi, menyimpan jadwal ke kalender, mengisi konfirmasi kehadiran, menulis ucapan, dan mengirim tanda kasih lewat amplop digital.
 
-Dari panel admin, pengantin atau penyedia jasa undangan bisa mengelola banyak undangan sekaligus: menambah ratusan tamu dalam sekali tempel, mengirim undangan ke WhatsApp satu per satu dengan pesan siap kirim, memantau siapa yang sudah membuka undangan, dan mengetahui berapa orang yang akan hadir. Tampilannya elegan dengan huruf serif, ornamen garis, dan 4 pilihan palet warna yang tetap ringan dibuka dari HP.
+Dari panel admin, pengantin atau penyedia jasa undangan bisa mengelola banyak undangan sekaligus: menambah ratusan tamu dalam sekali tempel, mengirim undangan ke WhatsApp satu per satu dengan pesan siap kirim, memantau siapa yang sudah membuka undangan, dan mengetahui berapa orang yang akan hadir. Undangan dan panel admin memakai gaya Playful Doodle Monster dengan warna krem dan marigold, pola garis topografi, serta tata letak responsif.
 
 ## Cara kerja
 
@@ -29,10 +29,10 @@ Ucapan dikirim dan dimuat lewat AJAX: daftar ucapan diperbarui otomatis setiap 2
 - Sampul pembuka dengan musik latar (upload MP3 sendiri)
 - Hitung mundur ke hari H
 - Akad dan resepsi dengan tombol Google Maps dan Simpan ke Kalender (.ics)
-- Profil mempelai dengan foto (atau inisial elegan jika tanpa foto) dan nama orang tua
+- Profil mempelai dengan foto (atau inisial jika tanpa foto) dan nama orang tua
 - Cerita cinta (timeline) dan galeri foto dengan lightbox
 - Amplop digital: rekening bank / e-wallet dengan tombol salin dan alamat kirim kado
-- 4 palet warna: Sage, Terakota, Navy & Emas, Mauve
+- 4 pilihan aksen kartu mempelai (Sage, Terakota, Navy & Emas, dan Mauve)
 - Tampilan desktop dengan panel sampul tetap + kolom undangan, dan tampilan HP yang ringan
 - Ekspor daftar tamu + link + RSVP ke CSV (Excel)
 - Keamanan: PDO prepared statement, password_hash, CSRF, validasi tipe file upload, folder upload tanpa eksekusi script
